@@ -497,12 +497,41 @@
         <div class="max-w-6xl mx-auto text-center relative">
             <div class="reveal">
                 <h2 class="text-white text-3xl sm:text-4xl font-bold mb-4">Contact</h2>
-                <p class="text-slate-400 mb-8 max-w-md mx-auto">안전필수 소프트웨어 V&amp;V 및 ICT 정책 컨설팅에 대해 문의해 주세요.</p>
-                <a href="mailto:jykim2252@gmail.com" class="group inline-flex items-center gap-3 px-8 py-4 bg-brand-600 text-white rounded-full text-lg font-semibold hover:bg-brand-500 hover:shadow-xl hover:shadow-brand-500/30 transition-all duration-300">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-                    jykim2252@gmail.com
-                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                </a>
+                <p class="text-slate-400 mb-10 max-w-md mx-auto break-keep">안전필수 소프트웨어 V&amp;V 및 ICT 정책 컨설팅에 대해 궁금한 점이나 의견이 있으시면 아래 폼을 작성해 주세요.</p>
+
+                <!-- 문의하기 폼: my-react-web Contact 페이지와 같은 구성·검증 규칙, Web3Forms로 jykim2252@gmail.com 에 전달 -->
+                <form id="contact-form" class="max-w-xl mx-auto text-left bg-slate-800/40 border border-slate-700/70 rounded-2xl p-6 sm:p-8 shadow-xl" novalidate>
+                    <div class="mb-5">
+                        <label for="cf-name" class="block text-sm font-semibold text-slate-200 mb-2">이름 <span class="text-red-400" aria-hidden="true">*</span></label>
+                        <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="이름을 입력해 주세요" aria-required="true" aria-describedby="cf-name-error" class="cf-input w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-500/20 transition-all duration-200 disabled:opacity-60">
+                        <p id="cf-name-error" class="mt-1.5 text-sm font-medium text-red-400" role="alert" hidden></p>
+                    </div>
+                    <div class="mb-5">
+                        <label for="cf-email" class="block text-sm font-semibold text-slate-200 mb-2">이메일 <span class="text-red-400" aria-hidden="true">*</span></label>
+                        <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="example@domain.com" aria-required="true" aria-describedby="cf-email-error" class="cf-input w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-500/20 transition-all duration-200 disabled:opacity-60">
+                        <p id="cf-email-error" class="mt-1.5 text-sm font-medium text-red-400" role="alert" hidden></p>
+                    </div>
+                    <div class="mb-6">
+                        <label for="cf-message" class="block text-sm font-semibold text-slate-200 mb-2">문의 내용 <span class="text-red-400" aria-hidden="true">*</span></label>
+                        <textarea id="cf-message" name="message" rows="5" placeholder="문의하실 내용을 10자 이상 입력해 주세요." aria-required="true" aria-describedby="cf-message-error" class="cf-input w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-500/20 transition-all duration-200 disabled:opacity-60 resize-y min-h-[8rem] leading-relaxed"></textarea>
+                        <p id="cf-message-error" class="mt-1.5 text-sm font-medium text-red-400" role="alert" hidden></p>
+                    </div>
+                    <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button type="submit" id="cf-submit" class="flex-1 inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-brand-600 text-white rounded-full font-semibold hover:bg-brand-500 hover:shadow-xl hover:shadow-brand-500/30 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
+                            <span id="cf-submit-label">문의하기</span>
+                        </button>
+                        <button type="button" id="cf-reset" class="px-8 py-3.5 border-2 border-slate-600 text-slate-300 rounded-full font-semibold hover:border-brand-400 hover:text-white transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed">초기화</button>
+                    </div>
+                    <div id="cf-server-error" class="mt-5 px-5 py-4 rounded-xl border border-red-500/40 bg-red-500/10 text-red-300 text-sm font-semibold text-center" role="alert" hidden></div>
+                    <div id="cf-success" class="mt-5 px-5 py-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 text-sm font-semibold text-center" role="status" aria-live="polite" hidden></div>
+                </form>
+
+                <p class="mt-8 text-sm text-slate-500">이메일로 직접 보내셔도 됩니다:
+                    <a href="mailto:jykim2252@gmail.com" class="text-slate-300 underline decoration-slate-600 underline-offset-4 hover:text-white hover:decoration-brand-400 transition-colors">jykim2252@gmail.com</a>
+                </p>
+                <noscript><p class="mt-2 text-sm text-slate-500">문의 폼은 JavaScript가 필요합니다. 위 이메일 주소로 보내 주세요.</p></noscript>
             </div>
             <div class="mt-16 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="text-sm">&copy; 2026 JY Consulting Lab. All rights reserved.</div>
@@ -516,6 +545,90 @@
     </footer>
 
     <script>
+        // ===== 문의하기 폼 (Web3Forms) =====
+        // Access Key 는 브라우저에 노출되도록 설계된 공개용 키입니다(비밀번호 아님). 받는 주소는 Web3Forms에 등록한 이메일입니다.
+        (function () {
+            const WEB3FORMS_ACCESS_KEY = '5c25bf5c-1282-449b-b2ed-ff62d7b1064e';
+            const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const form = document.getElementById('contact-form');
+            if (!form) return;
+            const f = { name: form.elements.name, email: form.elements.email, message: form.elements.message };
+            const submit = document.getElementById('cf-submit');
+            const submitLabel = document.getElementById('cf-submit-label');
+            const reset = document.getElementById('cf-reset');
+            const okBox = document.getElementById('cf-success');
+            const errBox = document.getElementById('cf-server-error');
+            const ERR_CLS = ['border-red-500', 'focus:border-red-500', 'focus:ring-red-500/20'];
+            let busy = false;
+
+            const show = (el, text) => { el.textContent = text || ''; el.hidden = !text; };
+            const setError = (key, text) => {
+                show(document.getElementById('cf-' + key + '-error'), text ? '⚠️ ' + text : '');
+                ERR_CLS.forEach(c => f[key].classList.toggle(c, !!text));
+                f[key].classList.toggle('border-slate-700', !text);
+                f[key].setAttribute('aria-invalid', text ? 'true' : 'false');
+            };
+            const setBusy = (on) => {
+                busy = on;
+                [f.name, f.email, f.message, submit, reset].forEach(el => { el.disabled = on; });
+                submitLabel.textContent = on ? '전송 중...' : '문의하기';
+            };
+            const validate = () => {
+                const e = {};
+                if (!f.name.value.trim()) e.name = '이름을 입력해 주세요.';
+                const em = f.email.value.trim();
+                if (!em) e.email = '이메일을 입력해 주세요.';
+                else if (!EMAIL_REGEX.test(em)) e.email = '올바른 이메일 형식을 입력해 주세요. (예: user@example.com)';
+                const msg = f.message.value.trim();
+                if (!msg) e.message = '문의 내용을 입력해 주세요.';
+                else if (msg.length < 10) e.message = `문의 내용은 앞뒤 공백을 제외하고 10자 이상 입력해야 합니다. (현재 ${msg.length}자)`;
+                return e;
+            };
+
+            Object.keys(f).forEach(k => f[k].addEventListener('input', () => { setError(k, ''); show(okBox, ''); show(errBox, ''); }));
+            reset.addEventListener('click', () => {
+                form.reset();
+                Object.keys(f).forEach(k => setError(k, ''));
+                show(okBox, ''); show(errBox, '');
+            });
+            form.addEventListener('submit', async (ev) => {
+                ev.preventDefault();
+                if (busy) return;
+                show(okBox, ''); show(errBox, '');
+                const errs = validate();
+                let first = null;
+                Object.keys(f).forEach(k => { setError(k, errs[k]); if (errs[k] && !first) first = f[k]; });
+                if (first) { first.focus(); return; }
+                if (form.elements.botcheck.checked) return;
+                setBusy(true);
+                const name = f.name.value.trim();
+                try {
+                    const response = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                        body: JSON.stringify({
+                            access_key: WEB3FORMS_ACCESS_KEY,
+                            name, email: f.email.value.trim(), message: f.message.value.trim(),
+                            from_name: 'JY Consulting Lab',
+                            subject: `[JY Consulting 문의] ${name}님의 문의`,
+                            botcheck: false,
+                        }),
+                    });
+                    const result = await response.json().catch(() => null);
+                    if (response.ok && result?.success) {
+                        show(okBox, '문의가 정상적으로 접수되었습니다. 확인 후 이메일로 답변드리겠습니다.');
+                        form.reset();
+                    } else {
+                        show(errBox, '⚠️ ' + (result?.message || '이메일 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.'));
+                    }
+                } catch {
+                    show(errBox, '⚠️ 서버에 연결할 수 없습니다. 네트워크 상태를 확인해 주세요.');
+                } finally {
+                    setBusy(false);
+                }
+            });
+        })();
+
         // Mobile menu toggle with icon swap
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
